@@ -1,6 +1,8 @@
 <img src="assets/hero.png" alt="chipped-mug — Understand the change. A terracotta mug with a chipped rim." width="960">
 
-An [Agent Skill](SKILL.md) that explains code changes in plain English, using the repository as context.
+An [Agent Skill](SKILL.md) that explains code changes in plain language, using the repository as context.
+
+It responds in the user's language unless another language is requested.
 
 For manual testers and other teammates who know the product but may never have opened the codebase.
 
