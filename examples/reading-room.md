@@ -35,22 +35,18 @@ diff --git a/library.js b/library.js
 index 9c448cd..ef5efb4 100644
 --- a/library.js
 +++ b/library.js
-@@ -1,5 +1,6 @@
- export function readingList(articles) {
+@@ -2,3 +2,4 @@ export function readingList(articles) {
    return articles.map(article => ({
 -    title: article.title
 +    title: article.title,
 +    read: article.read
    }));
- }
 diff --git a/ui.js b/ui.js
 index 419022c..de27eef 100644
 --- a/ui.js
 +++ b/ui.js
-@@ -1,5 +1,9 @@
- import { readingList } from "./library.js";
-
-export function labels(articles) {
+@@ -3,3 +3,7 @@ import { readingList } from "./library.js";
+ export function labels(articles) {
 -  return readingList(articles).map(article => article.title);
 +  return readingList(articles).map(article =>
 +    article.read === false
