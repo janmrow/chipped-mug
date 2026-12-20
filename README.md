@@ -1,6 +1,8 @@
 <img src="assets/hero.png" alt="chipped-mug — Understand the change. A terracotta mug with a chipped rim." width="960">
 
-An [Agent Skill](SKILL.md) that explains code changes in plain English, using the repository as context.
+An [Agent Skill](SKILL.md) that explains code changes in plain language, using the repository as context.
+
+It responds in the user's language unless another language is requested.
 
 For manual testers and other teammates who know the product but may never have opened the codebase.
 
@@ -8,11 +10,13 @@ Think of the senior developer with the chipped company mug: “Okay. Here’s wh
 
 ## A change, explained
 
-A synthetic example from a saved-article app: four changed files become this explanation, recorded using the skill from v1.0.0. The [full example and run details](examples/reading-room.md) are included.
+A synthetic saved-article app, before and after. One unedited response from a Codex CLI run using the skill:
 
-> This change adds personal pins to the saved-article library. When the library is opened, pinned articles appear first and their labels begin with “Pinned: ”. Within both groups—pinned and unpinned—articles keep their original saved order.
+> Reading-list labels now prefix the title with “Unread: ” when an article is explicitly marked unread.
 >
-> Pins belong to the signed-in member, so one person’s choices don’t affect anyone else’s library. Removing a pin returns the article to its normal place among unpinned articles. Pinning only affects articles already saved in that member’s library; it doesn’t add an article to the library.
+> Previously, every label was just the article title. The reading list now carries each article’s read status through to the label. Articles marked as read and articles with no read status still use the title alone.
+
+The [full example, files, and run details](examples/reading-room.md) are included.
 
 Give them the part the developer usually explains.
 
@@ -23,6 +27,8 @@ The agent reads the selected change and the surrounding code it needs to underst
 It does not review the code, look for bugs, design tests, compare the implementation with a ticket, or modify the repository. Conditions and fallback behavior still belong in the explanation.
 
 It may read twenty files. You shouldn’t have to.
+
+Maintainers can run the [lightweight behavioral evaluations](evals/README.md).
 
 ## Install and use
 
